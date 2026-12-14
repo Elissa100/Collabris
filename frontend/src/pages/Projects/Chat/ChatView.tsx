@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../../store/store';
 import { selectUser } from '../../../store/slices/authSlice';
 import { addMessage, selectMessagesForProject } from '../../../store/slices/chatSlice';
 import useWebSocket from '../../../hooks/useWebSocket';
+import { config, endpoints } from '../../../config/environment';
 
 interface ChatViewProps {
     projectId: string;
@@ -16,7 +17,7 @@ const ChatView: React.FC<ChatViewProps> = ({ projectId }) => {
     const messages = useAppSelector(selectMessagesForProject(projectId));
     const [input, setInput] = useState("");
     const messagesEndRef = useRef<null | HTMLDivElement>(null);
-    const { connected, sendMessage, subscribe } = useWebSocket("http://localhost:8080/ws");
+    const { connected, sendMessage, subscribe } = useWebSocket(`${config.wsBaseUrl}${endpoints.websocket.connect}`);
 
     const handleIncomingMessage = useCallback((msg: any) => {
         try {
