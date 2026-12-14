@@ -67,6 +67,9 @@ public class FileStorageService {
     public Resource loadFileAsResource(String storageFileName) {
         try {
             Path filePath = this.fileStorageLocation.resolve(storageFileName).normalize();
+            if (!filePath.startsWith(this.fileStorageLocation)) {
+                throw new RuntimeException("File not found " + storageFileName);
+            }
             Resource resource = new UrlResource(filePath.toUri());
             if (resource.exists()) {
                 return resource;
