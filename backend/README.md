@@ -63,6 +63,7 @@ Credentials are read from the environment, never from the repository. Set these 
 | `JWT_SECRET` | Key used to sign login tokens; use a long random value | none, required |
 | `MAIL_USERNAME` | SMTP account for verification and reset emails | empty |
 | `MAIL_PASSWORD` | SMTP password or app password | empty |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated list of frontend addresses allowed to call the API | `http://localhost:5173` |
 | `MAIL_FROM` | Sender address on outgoing emails | `no-reply@localhost` |
 
 ## Running the Application
