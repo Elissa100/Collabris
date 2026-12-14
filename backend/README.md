@@ -51,6 +51,20 @@ The application is configured via `application.properties`. Key configurations:
 - **File Upload**: Maximum file sizes
 - **Email**: SMTP configuration for notifications
 
+### Environment variables
+
+Credentials are read from the environment, never from the repository. Set these before starting the backend:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `DB_URL` | JDBC URL of the PostgreSQL database | `jdbc:postgresql://localhost:5432/collabris_db` |
+| `DB_USERNAME` | Database user | `collabris_user` |
+| `DB_PASSWORD` | Database password | none, required |
+| `JWT_SECRET` | Key used to sign login tokens; use a long random value | none, required |
+| `MAIL_USERNAME` | SMTP account for verification and reset emails | empty |
+| `MAIL_PASSWORD` | SMTP password or app password | empty |
+| `MAIL_FROM` | Sender address on outgoing emails | `no-reply@localhost` |
+
 ## Running the Application
 
 1. Clone the repository
