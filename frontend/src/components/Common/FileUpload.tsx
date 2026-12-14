@@ -1,8 +1,8 @@
 // File path: frontend/src/components/Common/FileUpload.tsx
 import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { Box, Typography, LinearProgress, List, ListItem, ListItemText, IconButton } from '@mui/material';
-import { UploadFile as UploadFileIcon, Close as CloseIcon } from '@mui/icons-material';
+import { Box, Typography, LinearProgress, List, ListItem, ListItemText } from '@mui/material';
+import { UploadFile as UploadFileIcon } from '@mui/icons-material';
 import { uploadFile } from '../../services/fileService';
 import { FileMetadata } from '../../types';
 

@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { useAppDispatch } from '../../store/store';
 import { verifyEmail, resendVerificationEmail } from '../../services/authService';
-import { showSuccessNotification, showErrorNotification } from '../../store/slices/uiSlice';
+import { showSuccessNotification } from '../../store/slices/uiSlice';
 import toast from 'react-hot-toast';
 
 const VerifyEmail: React.FC = () => {

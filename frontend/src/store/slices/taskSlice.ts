@@ -1,4 +1,4 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { Task, TaskRequest } from '../../types';
 import * as taskService from '../../services/taskService';
 import { RootState } from '../store';

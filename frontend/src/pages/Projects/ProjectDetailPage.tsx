@@ -39,7 +39,7 @@ const ProjectDetailPage: React.FC = () => {
         try {
             const projectData = await getProjectById(projectId);
             setProject(projectData);
-        } catch (error) {
+        } catch {
             toast.error("Failed to load project details.");
         } finally {
             setLoadingProject(false);
