@@ -3,8 +3,13 @@ import { ChatMessage } from '../../types';
 import { getProjectMessages } from '../../services/chatService';
 import { RootState } from '../store';
 
+/** A message shown immediately after sending, before the server has stored it and given it a numeric id. */
+export type PendingChatMessage = Pick<ChatMessage, 'content' | 'timestamp' | 'sender'> & { id: string };
+
+export type ChatEntry = ChatMessage | PendingChatMessage;
+
 interface ChatState {
-  messagesByProjectId: Record<string, ChatMessage[]>; // e.g., { "1": [msg1, msg2], "2": [msg3] }
+  messagesByProjectId: Record<string, ChatEntry[]>; // e.g., { "1": [msg1, msg2], "2": [msg3] }
   loadingStatus: 'idle' | 'loading' | 'succeeded' | 'failed';
   error: string | null;
 }
@@ -39,7 +44,7 @@ const chatSlice = createSlice({
   initialState,
   reducers: {
     // Reducer to add a new message (from WebSocket or optimistic update)
-    addMessage: (state, action: PayloadAction<{ projectId: string; message: ChatMessage }>) => {
+    addMessage: (state, action: PayloadAction<{ projectId: string; message: ChatEntry }>) => {
       const { projectId, message } = action.payload;
       const projectMessages = state.messagesByProjectId[projectId] || [];
       

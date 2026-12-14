@@ -3,7 +3,7 @@ import { Box, Typography, Paper, TextField, IconButton } from '@mui/material';
 import { Send as SendIcon } from '@mui/icons-material';
 import { useAppDispatch, useAppSelector } from '../../../store/store';
 import { selectUser } from '../../../store/slices/authSlice';
-import { addMessage, selectMessagesForProject } from '../../../store/slices/chatSlice';
+import { addMessage, selectMessagesForProject, PendingChatMessage } from '../../../store/slices/chatSlice';
 import useWebSocket from '../../../hooks/useWebSocket';
 import { config, endpoints } from '../../../config/environment';
 
@@ -45,17 +45,16 @@ const ChatView: React.FC<ChatViewProps> = ({ projectId }) => {
     }, [messages]);
 
     const handleSend = () => {
-        if (!input.trim() || !currentUser) return;
+        if (!input.trim() || !currentUser || !connected) return;
         sendMessage(`/app/chat/${projectId}/sendMessage`, { content: input });
         
         // Optimistic update
-        const optimisticMsg = {
+        const optimisticMsg: PendingChatMessage = {
             id: `temp-${Date.now()}`,
             sender: currentUser,
             content: input,
             timestamp: new Date().toISOString()
         };
-        // @ts-ignore
         dispatch(addMessage({ projectId, message: optimisticMsg }));
         setInput("");
     };
