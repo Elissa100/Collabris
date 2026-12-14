@@ -14,6 +14,7 @@ import useWebSocket from './hooks/useWebSocket';
 // Components
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import LoadingSpinner from './components/Common/LoadingSpinner';
+import { config, endpoints } from './config/environment';
 
 // Pages are loaded on demand so the first visit only downloads the screen it shows
 const Landing = lazy(() => import('./pages/Landing/Landing'));
@@ -37,7 +38,7 @@ const InitialLoadingScreen = () => (
 const WebSocketManager = () => {
     const dispatch = useAppDispatch();
     const user = useAppSelector(selectUser);
-    const { subscribe } = useWebSocket("http://localhost:8080/ws");
+    const { subscribe } = useWebSocket(`${config.wsBaseUrl}${endpoints.websocket.connect}`);
 
     const handleIncomingNotification = useCallback((msg: any) => {
         try {
