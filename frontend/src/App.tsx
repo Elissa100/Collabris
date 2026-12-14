@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useEffect, useCallback } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { Toaster, toast } from 'react-hot-toast';
@@ -11,22 +11,22 @@ import { getCurrentUser, selectInitialLoad, selectIsAuthenticated, selectUser } 
 import { addNotification } from './store/slices/notificationSlice';
 import useWebSocket from './hooks/useWebSocket';
 
-// Pages
-import Landing from './pages/Landing/Landing';
-import Login from './pages/Auth/Login';
-import Register from './pages/Auth/Register';
-import Dashboard from './pages/Dashboard/Dashboard';
-import Profile from './pages/Profile/Profile';
-import Settings from './pages/Settings/Settings';
-import VerifyEmail from './pages/Auth/VerifyEmail';
-import ProjectsPage from './pages/Projects/ProjectsPage';
-import ProjectDetailPage from './pages/Projects/ProjectDetailPage.tsx'; // <-- UPDATED IMPORT
-import TeamsPage from './pages/Teams/TeamsPage';
-import TeamDetailPage from './pages/Teams/TeamDetailPage';
-
 // Components
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import LoadingSpinner from './components/Common/LoadingSpinner';
+
+// Pages are loaded on demand so the first visit only downloads the screen it shows
+const Landing = lazy(() => import('./pages/Landing/Landing'));
+const Login = lazy(() => import('./pages/Auth/Login'));
+const Register = lazy(() => import('./pages/Auth/Register'));
+const Dashboard = lazy(() => import('./pages/Dashboard/Dashboard'));
+const Profile = lazy(() => import('./pages/Profile/Profile'));
+const Settings = lazy(() => import('./pages/Settings/Settings'));
+const VerifyEmail = lazy(() => import('./pages/Auth/VerifyEmail'));
+const ProjectsPage = lazy(() => import('./pages/Projects/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/Projects/ProjectDetailPage'));
+const TeamsPage = lazy(() => import('./pages/Teams/TeamsPage'));
+const TeamDetailPage = lazy(() => import('./pages/Teams/TeamDetailPage'));
 
 const InitialLoadingScreen = () => (
     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
@@ -83,6 +83,7 @@ const AppContent = () => {
             <Toaster position="bottom-right" reverseOrder={false} />
             <Router>
                 {isAuthenticated && <WebSocketManager />}
+                <Suspense fallback={<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh' }}><LoadingSpinner message="Loading..." /></Box>}>
                 <Routes>
                     <Route path="/" element={<Landing />} />
                     <Route path="/login" element={<Login />} />
@@ -101,6 +102,7 @@ const AppContent = () => {
                     
                     <Route path="*" element={<Navigate to={isAuthenticated ? "/dashboard" : "/"} />} />
                 </Routes>
+                </Suspense>
             </Router>
         </ThemeProvider>
     );
