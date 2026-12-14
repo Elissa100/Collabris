@@ -50,7 +50,7 @@ const Register: React.FC = () => {
         try {
             await dispatch(signup(data)).unwrap();
             navigate('/verify-email', { state: { email: data.email }, replace: true });
-        } catch (err) {
+        } catch {
             // Error is handled by the authSlice
         }
     };

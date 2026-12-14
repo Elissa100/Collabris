@@ -29,7 +29,7 @@ const MyTasksWidget: React.FC = () => {
                 setLoading(true);
                 const assignedTasks = await getMyAssignedTasks();
                 setTasks(assignedTasks);
-            } catch (err: any) {
+            } catch {
                 setError('Could not load your assigned tasks.');
                 toast.error('Failed to fetch tasks.');
             } finally {

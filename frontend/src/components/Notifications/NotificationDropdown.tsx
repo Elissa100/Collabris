@@ -10,7 +10,6 @@ import {
     selectNotificationStatus,
 } from '../../store/slices/notificationSlice';
 import { NotificationType } from '../../types';
-import { useNavigate } from 'react-router-dom';
 
 const getNotificationIcon = (type: NotificationType) => {
     switch (type) {
@@ -31,7 +30,6 @@ interface NotificationDropdownProps {
 
 const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ onClose }) => {
     const dispatch = useAppDispatch();
-    const navigate = useNavigate();
     const notifications = useAppSelector(selectAllNotifications);
     const status = useAppSelector(selectNotificationStatus);
 

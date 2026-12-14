@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
-    Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Grid, MenuItem, Box, Typography,
-    List, ListItem, ListItemText, IconButton, Chip, Autocomplete, ListItemIcon
+    Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Grid, MenuItem, Typography,
+    List, ListItem, ListItemText, IconButton, Autocomplete, ListItemIcon
 } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -88,7 +88,7 @@ const TaskModal: React.FC<TaskModalProps> = ({ open, onClose, onSave, task, proj
           await removeDependency(task.id, dependencyId);
           toast.success("Dependency removed.");
           onClose();
-      } catch (error: any) {
+      } catch {
           toast.error("Failed to remove dependency.");
       }
   };

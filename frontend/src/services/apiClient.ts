@@ -1,6 +1,4 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
-import { config } from '../config/environment';
-import { ApiResponse, ApiError } from '../types';
 
 class ApiClient {
   private instance: AxiosInstance;

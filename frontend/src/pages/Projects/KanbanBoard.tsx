@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box, Paper, Typography, Button, Avatar, Chip, Tooltip } from '@mui/material'; // <-- IMPORT Chip & Tooltip
-import { Add as AddIcon, CalendarToday as CalendarIcon } from '@mui/icons-material';
+import { Box, Paper, Typography, Avatar, Chip, Tooltip } from '@mui/material'; // <-- IMPORT Chip & Tooltip
+import { CalendarToday as CalendarIcon } from '@mui/icons-material';
 import { DragDropContext, Droppable, Draggable, DropResult, DraggableProvided, DroppableProvided } from 'react-beautiful-dnd';
 import { Task, User, TaskPriority } from '../../types';
 

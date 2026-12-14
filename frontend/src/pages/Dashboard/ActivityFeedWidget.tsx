@@ -1,6 +1,6 @@
 // File path: frontend/src/pages/Dashboard/ActivityFeedWidget.tsx
 import React, { useState, useEffect } from 'react';
-import { Box, Typography, List, ListItem, ListItemText, CircularProgress, Alert, Paper, Avatar, ListItemAvatar } from '@mui/material';
+import { Typography, List, ListItem, ListItemText, CircularProgress, Alert, Paper, Avatar, ListItemAvatar } from '@mui/material';
 import { getActivityFeed } from '../../services/activityService';
 import { ActivityLog } from '../../types';
 import toast from 'react-hot-toast';
@@ -16,7 +16,7 @@ const ActivityFeedWidget: React.FC = () => {
                 setLoading(true);
                 const feed = await getActivityFeed();
                 setActivities(feed);
-            } catch (err: any) {
+            } catch {
                 setError('Could not load the activity feed.');
                 toast.error('Failed to fetch recent activities.');
             } finally {

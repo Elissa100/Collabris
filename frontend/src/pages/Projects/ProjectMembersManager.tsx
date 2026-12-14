@@ -18,7 +18,7 @@ const ProjectMembersManager: React.FC<ProjectMembersManagerProps> = ({ project, 
         try {
             await onAddMember(user.id);
             toast.success(`@${user.username} has been added to the project.`);
-        } catch (error) {
+        } catch {
             toast.error("Failed to add member.");
         }
     };
@@ -32,7 +32,7 @@ const ProjectMembersManager: React.FC<ProjectMembersManagerProps> = ({ project, 
             try {
                 await onRemoveMember(user.id);
                 toast.success(`@${user.username} has been removed.`);
-            } catch (error) {
+            } catch {
                 toast.error("Failed to remove member.");
             }
         }
